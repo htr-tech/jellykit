@@ -3,11 +3,23 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import { MobileHeader, MobileBottomNav, MobileBrowseSheet } from './components/TopBar';
 import { categories } from './data/catalog';
+import CommandPalette from './components/CommandPalette';
 
 function Layout() {
   const { pathname } = useLocation();
   const [browseOpen, setBrowseOpen] = useState(false);
-  const openSearch = () => undefined;
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  const openSearch = () => setPaletteOpen(true);
   const activeTab = pathname === '/' ? 'home'
     : categories.some((c) => pathname === `/${c.id}/`) ? 'browse'
     : pathname === '/recent/' ? 'recent'
@@ -28,6 +40,7 @@ function Layout() {
         <MobileBottomNav active={activeTab} onBrowse={() => setBrowseOpen(true)} onSearch={openSearch} />
       </div>
       <MobileBrowseSheet open={browseOpen} onClose={() => setBrowseOpen(false)} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );
 }
