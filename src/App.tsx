@@ -5,6 +5,8 @@ import { MobileHeader, MobileBottomNav, MobileBrowseSheet } from './components/T
 import { categories } from './data/catalog';
 import Home from './pages/Home';
 import ToolsIndex from './pages/ToolsIndex';
+import Category from './pages/Category';
+import { PrivacyPage, BlogPage, SettingsPage, FavoritesPage, RecentPage, NotFoundPage } from './pages/SimplePages';
 import CommandPalette from './components/CommandPalette';
 
 function Layout() {
@@ -38,7 +40,14 @@ function Layout() {
           <Routes>
             <Route path="/" element={<Home onSearch={openSearch} />} />
             <Route path="/tools/" element={<ToolsIndex onSearch={openSearch} />} />
-            <Route path="*" element={<div className="p-6 text-sm text-[var(--ink-3)]">Jellykit</div>} />
+            <Route path="/:cat/" element={<Category onSearch={openSearch} />} />
+            <Route path="/privacy/" element={<PrivacyPage onSearch={openSearch} />} />
+            <Route path="/blog/" element={<BlogPage onSearch={openSearch} />} />
+            <Route path="/settings/" element={<SettingsPage onSearch={openSearch} />} />
+            <Route path="/favorites/" element={<FavoritesPage onSearch={openSearch} />} />
+            <Route path="/recent/" element={<RecentPage onSearch={openSearch} />} />
+            <Route path="/404" element={<NotFoundPage onSearch={openSearch} />} />
+            <Route path="*" element={<NotFoundPage onSearch={openSearch} />} />
           </Routes>
         </main>
         <MobileBottomNav active={activeTab} onBrowse={() => setBrowseOpen(true)} onSearch={openSearch} />
