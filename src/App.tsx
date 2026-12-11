@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import { MobileHeader, MobileBottomNav, MobileBrowseSheet } from './components/TopBar';
 import { categories } from './data/catalog';
+import Home from './pages/Home';
+import ToolsIndex from './pages/ToolsIndex';
 import CommandPalette from './components/CommandPalette';
 
 function Layout() {
@@ -34,6 +36,8 @@ function Layout() {
         <MobileHeader />
         <main id="main" className="min-h-0 flex-1 overflow-hidden">
           <Routes>
+            <Route path="/" element={<Home onSearch={openSearch} />} />
+            <Route path="/tools/" element={<ToolsIndex onSearch={openSearch} />} />
             <Route path="*" element={<div className="p-6 text-sm text-[var(--ink-3)]">Jellykit</div>} />
           </Routes>
         </main>
