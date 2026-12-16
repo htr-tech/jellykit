@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/stage-pdfjs-assets.mjs && vite",
-    "build": "node scripts/stage-pdfjs-assets.mjs && tsc --noEmit && vite build",
-    "typecheck": "tsc --noEmit",
+    "build": "node scripts/stage-pdfjs-assets.mjs && node scripts/stage-inpaint-assets.mjs && npm run typecheck && vite build",
+    "typecheck": "tsc --noEmit --incremental",
     "preview": "vite preview",
+    "check": "npm run build",
     "stage:pdfjs": "node scripts/stage-pdfjs-assets.mjs",
     "stage:inpaint": "node scripts/stage-inpaint-assets.mjs",
     "test:smoke": "node scripts/smoke-test.mjs"
