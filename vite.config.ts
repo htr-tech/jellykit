@@ -26,6 +26,7 @@ const isolationHeaders = {
 };
 
 export default defineConfig({
+  base: process.env.VITE_BASE || '/',
   appType: 'spa',
   plugins: [react(), tailwindcss(), copy404Plugin()],
   server: { host: '127.0.0.1', port: 5173, headers: isolationHeaders },

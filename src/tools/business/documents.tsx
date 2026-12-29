@@ -1559,7 +1559,7 @@ export function DocumentStudio({ kind, hourly = false }: { kind: DocKind; hourly
             <p className="mt-4 border-t border-[var(--edge)] pt-3 text-[12.5px] leading-snug text-[var(--ink-3)]">
               Please check every amount, tax rate and detail before you send this. Jellykit calculates from what you enter, but it isn’t tax or legal
               advice and can’t guarantee accuracy, so we can’t accept responsibility for errors or losses.{' '}
-              <a href="/terms/" className="font-semibold underline underline-offset-2">
+              <a href={`${import.meta.env.BASE_URL}terms/`} className="font-semibold underline underline-offset-2">
                 Terms of use
               </a>
             </p>

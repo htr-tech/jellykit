@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const base = (process.env.SMOKE_URL || 'http://127.0.0.1:4173').replace(/\/$/, '');
+const prefix = new URL(base).pathname.replace(/\/$/, '');
 const catalog = JSON.parse(fs.readFileSync(path.resolve('src/data/catalog.json'), 'utf8'));
 const candidates = [
   process.env.EDGE_PATH,
@@ -68,7 +69,7 @@ await check('tools directory loads', async () => {
   await page.goto(base + '/tools/', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('main', { timeout: 20000 });
   await waitForContent();
-  const links = await page.locator('main a[href^="/tools/"]').count();
+  const links = await page.locator(`main a[href^="${prefix}/tools/"]`).count();
   if (links < 100) throw new Error('too few tool links: ' + links);
 });
 

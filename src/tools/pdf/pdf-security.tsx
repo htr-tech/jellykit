@@ -460,7 +460,7 @@ function PdfSecurityTool({ mode }: { mode: SecurityMode }) {
               <div className="min-w-0">
                 <p className="mb-0.5 font-bold text-primary">Nothing to unlock</p>
                 This PDF has no password or permission restrictions.{' '}
-                <a className="font-bold underline" href="/tools/pdf-protect/">
+                <a className="font-bold underline" href={`${import.meta.env.BASE_URL}tools/pdf-protect/`}>
                   Protect it with a password instead →
                 </a>
               </div>

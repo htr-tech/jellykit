@@ -252,7 +252,7 @@ useEffect(() => {
                 </div>
                 <p className="mt-3 text-sm leading-relaxed">This operation runs inside your browser. Your file is not uploaded.</p>
                 <p className="mt-2 text-xs leading-relaxed text-secondary">No account. Recent files and saved projects stay in this browser’s storage until you clear them.</p>
-                <a href="/privacy/" className="mt-3 inline-block text-xs font-bold underline decoration-2 underline-offset-4">How it works →</a>
+                <a href={`${import.meta.env.BASE_URL}privacy/`} className="mt-3 inline-block text-xs font-bold underline decoration-2 underline-offset-4">How it works →</a>
               </div>
             </>
           )}

@@ -82,7 +82,7 @@ function JwtGeneratorExact() {
         {alg.startsWith('HS') ? (
           <Field label="Secret">{(id) => <Input id={id} value={key} onChange={(e) => setKey(e.target.value)} className="font-mono" autoComplete="off" />}</Field>
         ) : (
-          <Field label="Private key (PKCS#8 PEM)" hint={<span>Need one? <a className="font-semibold underline" href="/tools/key-pair-generator/">Generate a key pair</a> (PEM tab).</span>}>
+          <Field label="Private key (PKCS#8 PEM)" hint={<span>Need one? <a className="font-semibold underline" href={`${import.meta.env.BASE_URL}tools/key-pair-generator/`}>Generate a key pair</a> (PEM tab).</span>}>
             {(id) => <Textarea id={id} rows={6} mono value={key} onChange={(e) => setKey(e.target.value)} placeholder="-----BEGIN PRIVATE KEY-----" className="text-[11px]" />}
           </Field>
         )}
