@@ -45,8 +45,8 @@ export default function ToolsIndex(_props: { onSearch?: () => void }) {
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr>
-                {glanceHead.map((h) => (
-                  <th key={h} className="border-b border-[var(--edge)] px-3 py-3 font-black whitespace-nowrap">
+                {glanceHead.map((h, i) => (
+                  <th key={h} className={`border-b border-[var(--edge)] px-3 py-3 font-black whitespace-nowrap${i === 3 ? ' hidden md:table-cell' : ''}`}>
                     {h}
                   </th>
                 ))}
@@ -66,7 +66,7 @@ export default function ToolsIndex(_props: { onSearch?: () => void }) {
                   </th>
                   <td className="px-3 py-3 align-middle">{row.count}</td>
                   <td className="px-3 py-3 align-middle text-[var(--ink-3)]">{row.covers}</td>
-                  <td className="px-3 py-3 align-middle">
+                  <td className="hidden px-3 py-3 align-middle md:table-cell">
                     {row.most.map((m, j) => (
                       <span key={m.href + j}>
                         {j > 0 && <span className="mx-1 text-[var(--ink-3)]">·</span>}
@@ -124,7 +124,7 @@ export default function ToolsIndex(_props: { onSearch?: () => void }) {
                   {s.alsoOnLabel}:{' '}
                   {s.alsoOn.map((a, i) => (
                     <span key={a.href + i}>
-                      {i > 0 && <Dot />}
+                      {i > 0 && <>{' '}<Dot />{' '}</>}
                       <Link to={a.href} className="underline decoration-2 underline-offset-2">{a.name}</Link>
                     </span>
                   ))}

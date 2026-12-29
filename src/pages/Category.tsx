@@ -549,7 +549,7 @@ function LiveCategoryPage({ catId, page, onSearch }: { catId: string; page: Cate
       <BreadcrumbBar label={page.crumb} />
 
       <div className="mx-auto max-w-[1320px] px-4 pt-6 pb-24 md:px-10 md:pt-10">
-        <nav aria-label="Categories" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:hidden">
+        <nav aria-label="Categories" className="-mx-4 mb-2 flex flex-wrap gap-2 px-4 pb-1 md:hidden">
           {categories.map((c) => (
             <Link
               key={c.id}
@@ -557,7 +557,7 @@ function LiveCategoryPage({ catId, page, onSearch }: { catId: string; page: Cate
               data-cat={c.id}
               aria-current={c.id === catId ? 'page' : undefined}
               className={[
-                'chip shrink-0 gap-1.5',
+                'chip gap-1.5',
                 c.id === catId ? 'bg-[var(--cat)] text-[#111] shadow-[var(--sh-sm)]' : '',
               ].join(' ')}
             >
