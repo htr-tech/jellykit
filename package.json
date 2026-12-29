@@ -11,7 +11,9 @@
     "check": "npm run build",
     "stage:pdfjs": "node scripts/stage-pdfjs-assets.mjs",
     "stage:inpaint": "node scripts/stage-inpaint-assets.mjs",
-    "test:smoke": "node scripts/smoke-test.mjs"
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "deploy": "npm run build && cf deploy ./dist",
+    "deploy:dry": "npm run build && cf deploy ./dist --dry-run"
   },
   "dependencies": {
     "@pdfsmaller/pdf-encrypt-lite": "^1.2.0",
@@ -49,6 +51,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "cf": "^1.4.0",
     "playwright-core": "^1.66.1",
     "tailwindcss": "^4.0.0",
     "typescript": "^7.1.2",
