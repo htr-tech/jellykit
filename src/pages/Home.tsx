@@ -191,7 +191,7 @@ export default function Home({ onSearch }: { onSearch: () => void }) {
         <section data-cat="developer">
           <SectionHead label="Top 20" title="Most used" link="/tools/" linkText="All 551 tools" />
           <p className="-mt-3 mb-4 text-[13.5px] text-[var(--ink-3)]">The 20 tools people open most, ranked by anonymous visit counts.</p>
-          <div className="grid gap-x-6 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">
             {used.map((t, i) => <ToolRow key={t.slug} tool={t} index={i} />)}
           </div>
         </section>
@@ -212,7 +212,7 @@ export default function Home({ onSearch }: { onSearch: () => void }) {
         {/* Browse categories */}
         <section data-cat="utilities">
           <SectionHead title="Browse 551 tools" link="/tools/" linkText="All 551 tools" />
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {categories.map((c) => (
               <Link key={c.id} to={`/${c.id}/`} data-cat={c.id} className="press flex items-center gap-3 rounded-[var(--r)] border border-[var(--edge)] bg-[var(--surface)] p-3.5 shadow-[var(--sh-sm)]">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-[var(--edge)] bg-[var(--cat)] text-[#111]">
@@ -246,16 +246,16 @@ export default function Home({ onSearch }: { onSearch: () => void }) {
                 </Link>
               </div>
               {featured.length > 0 && (
-                <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                   {featured.map((t) => <FeatureCard key={t.slug} tool={t} />)}
                 </div>
               )}
               {rest.length > 0 && (
-                <div className="grid gap-x-5 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="grid grid-cols-1 gap-x-5 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
                   {rest.slice(0, 9).map((t) => (
-                    <Link key={t.slug} to={`/tools/${t.slug}/`} className="flex items-baseline gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-[var(--surface)]">
+                    <Link key={t.slug} to={`/tools/${t.slug}/`} className="flex min-w-0 items-baseline gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-[var(--surface)]">
                       <span className="shrink-0 font-bold">{t.name}</span>
-                      <span className="truncate text-[12px] text-[var(--ink-3)]">{t.desc}</span>
+                      <span className="min-w-0 flex-1 truncate text-[12px] text-[var(--ink-3)]">{t.desc}</span>
                     </Link>
                   ))}
                 </div>
@@ -266,7 +266,7 @@ export default function Home({ onSearch }: { onSearch: () => void }) {
 
         {/* Privacy */}
         <section data-cat="security">
-          <div className="card grid gap-8 p-6 md:grid-cols-2 md:p-10">
+          <div className="card grid grid-cols-[minmax(0,1fr)] gap-8 p-6 md:grid-cols-2 md:p-10">
             <div>
               <p className="label">12 Privacy</p>
               <h2 className="mt-2 text-[30px] leading-[0.98] font-extrabold tracking-[-0.035em] md:text-[38px]">Your files are processed locally.</h2>
@@ -287,7 +287,7 @@ export default function Home({ onSearch }: { onSearch: () => void }) {
             </div>
             <div>
               <p className="label mb-3">Privacy tools · {categoryCount('security')}</p>
-              <div className="grid gap-1 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                 {toolsInCategory('security').slice(0, 8).map((t) => <ToolRow key={t.slug} tool={t} />)}
               </div>
             </div>
