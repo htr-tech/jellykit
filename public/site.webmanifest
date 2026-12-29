@@ -1,7 +1,9 @@
 {
   "name": "Jellykit",
   "short_name": "Jellykit",
-  "start_url": "/",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4f0e8",
   "theme_color": "#f4f0e8",
