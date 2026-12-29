@@ -22,11 +22,25 @@ if (!executablePath) {
 
 const browser = await chromium.launch({ executablePath, headless: true });
 const pageErrors = new WeakMap();
+const navFallback = new WeakMap();
 function trackErrors(p) {
   const errors = [];
   pageErrors.set(p, errors);
+  navFallback.set(p, { status404: false });
   p.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-  p.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  p.on('response', (r) => {
+    if (r.status() !== 404) return;
+    if (r.frame() === p.mainFrame() && r.request().resourceType() === 'document') {
+      navFallback.get(p).status404 = true;
+    } else {
+      errors.push('404: ' + r.url());
+    }
+  });
+  p.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    if (navFallback.get(p).status404 && /status of 404/.test(m.text())) return;
+    errors.push('console: ' + m.text());
+  });
 }
 
 let passed = 0;
@@ -34,6 +48,7 @@ const failed = [];
 async function check(name, fn, p = page) {
   const errors = pageErrors.get(p);
   errors.length = 0;
+  navFallback.get(p).status404 = false;
   try {
     await fn();
     if (errors.length) throw new Error(errors.slice(0, 2).join(' | '));
@@ -100,6 +115,14 @@ async function checkTool(p, tool) {
     await p.goto(`${base}/tools/${tool.slug}/`, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await p.waitForSelector('main .anim-workspace', { timeout: 20000 });
     await waitForContent(p);
+    const keyword = toolKeywords.get(tool.slug);
+    if (keyword) {
+      await p.waitForFunction(
+        (k) => (document.querySelector('main')?.innerText ?? '').toLowerCase().includes(k.toLowerCase()),
+        keyword,
+        { timeout: 20000 },
+      );
+    }
     const info = await p.evaluate(() => {
       const main = document.querySelector('main');
       const ws = main?.querySelector('.anim-workspace');
@@ -113,7 +136,6 @@ async function checkTool(p, tool) {
     if (/Local execution error/i.test(info.text)) throw new Error('error boundary');
     if (info.h1 !== tool.name) throw new Error(`h1 "${info.h1}" != "${tool.name}"`);
     if (info.dataTool && info.dataTool !== tool.slug) throw new Error(`data-tool="${info.dataTool}"`);
-    const keyword = toolKeywords.get(tool.slug);
     if (keyword && !info.text.toLowerCase().includes(keyword.toLowerCase())) {
       throw new Error(`text "${keyword}" missing`);
     }
